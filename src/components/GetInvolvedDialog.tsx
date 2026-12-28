@@ -1,327 +1,41 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
-import { useForm, ValidationError } from "@formspree/react";
-import {
-  Heart,
-  HandHeart,
-  CheckCircle2,
-  Send,
-  Loader2,
-  Building2,
-  Copy,
-  Check,
-  MessageCircle,
-} from "lucide-react";
-
-import { Button } from "@/components/ui/button";
+import { useState } from "react";
+import { Heart, HandHeart } from "lucide-react";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
+import DonateDetails from "@/components/DonateDetails";
+import JoinForm from "@/components/JoinForm";
 
 type Tab = "donate" | "join";
 
 interface GetInvolvedDialogProps {
-  trigger: ReactNode;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
   defaultTab?: Tab;
 }
 
-const fieldClass =
-  "h-11 rounded-xl border-gray-200 bg-white focus-visible:ring-trust-green focus-visible:ring-2 focus-visible:border-trust-green";
-
-const labelClass = "text-xs font-semibold text-trust-navy uppercase tracking-wide";
-
-const bankDetails: { label: string; value: string; copyable?: boolean }[] = [
-  { label: "Account Holder", value: "Asroy Welfare Trust" },
-  { label: "Account Number", value: "08170110213490", copyable: true },
-  { label: "Bank", value: "UCO Bank" },
-  { label: "Branch", value: "Berhampore-Salt Lake" },
-  { label: "IFSC Code", value: "UCBA0000817", copyable: true },
-  { label: "MICR Code", value: "742028002" },
-];
-
-const WHATSAPP_LINK =
-  "https://wa.me/919732643449?text=Hi%2C%20I%27d%20like%20to%20donate%20to%20Asroy%20Welfare%20Trust.%20Please%20share%20the%20details.";
-
-function SuccessState({
-  title,
-  message,
-  onClose,
-}: {
-  title: string;
-  message: string;
-  onClose: () => void;
-}) {
-  return (
-    <div className="flex flex-col items-center text-center py-8 px-2">
-      <div className="relative mb-5">
-        <div className="absolute inset-0 rounded-full bg-trust-green/20 blur-2xl" />
-        <div className="relative flex h-16 w-16 items-center justify-center rounded-full bg-linear-to-br from-trust-green to-trust-green-light shadow-lg shadow-trust-green/40">
-          <CheckCircle2 className="h-8 w-8 text-white" />
-        </div>
-      </div>
-      <h3 className="text-2xl font-extrabold text-trust-navy">{title}</h3>
-      <p className="mt-2 max-w-sm text-sm leading-relaxed text-gray-600">
-        {message}
-      </p>
-      <Button onClick={onClose} className="mt-6" size="sm">
-        Close
-      </Button>
-    </div>
-  );
-}
-
-export function DonateDetails() {
-  const [copied, setCopied] = useState<string | null>(null);
-
-  const copy = async (value: string) => {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopied(value);
-      setTimeout(() => setCopied(null), 1500);
-    } catch {
-      // ignore
-    }
-  };
-
-  return (
-    <div className="flex flex-col gap-5">
-      <div className="rounded-2xl border border-trust-green/15 bg-linear-to-br from-trust-green-pale/60 to-white p-4 sm:p-5">
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-trust-green/15 text-trust-green">
-            <Building2 className="h-5 w-5" />
-          </div>
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-trust-green">
-              Bank Transfer / NEFT
-            </p>
-            <p className="text-sm font-bold text-trust-navy leading-tight">
-              UCO Bank · Berhampore-Salt Lake
-            </p>
-          </div>
-        </div>
-
-        <div className="mt-4 divide-y divide-trust-green/10 rounded-xl bg-white ring-1 ring-trust-green/10 overflow-hidden">
-          {bankDetails.map((row) => (
-            <div
-              key={row.label}
-              className="flex items-center justify-between gap-3 px-3.5 py-2.5"
-            >
-              <div className="min-w-0">
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-gray-400">
-                  {row.label}
-                </p>
-                <p className="text-sm font-semibold text-trust-navy truncate">
-                  {row.value}
-                </p>
-              </div>
-              {row.copyable && (
-                <button
-                  type="button"
-                  onClick={() => copy(row.value)}
-                  className="shrink-0 inline-flex items-center gap-1 rounded-lg bg-trust-green-pale px-2.5 py-1.5 text-[11px] font-semibold text-trust-green hover:bg-trust-green/15 transition active:scale-95"
-                  aria-label={`Copy ${row.label}`}
-                >
-                  {copied === row.value ? (
-                    <>
-                      <Check className="h-3 w-3" />
-                      Copied
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3 w-3" />
-                      Copy
-                    </>
-                  )}
-                </button>
-              )}
-            </div>
-          ))}
-        </div>
-
-        <p className="mt-3 text-[11px] leading-relaxed text-gray-500">
-          Branch: 5-5/1, B Gupta Road, PO-Khagrag, Dist-Murshidabad, Berhampur
-          742103
-        </p>
-      </div>
-
-      <div className="rounded-2xl border border-gray-100 bg-white p-4 sm:p-5 shadow-sm">
-        <p className="text-sm font-semibold text-trust-navy">
-          Need help with the transfer or want an 80G receipt?
-        </p>
-        <p className="mt-1 text-xs leading-relaxed text-gray-600">
-          Reach out on WhatsApp — we&apos;ll guide you through the donation and
-          send you a confirmation.
-        </p>
-        <Button
-          asChild
-          variant="secondary"
-          className="mt-4 md:w-full text-sm md:text-base"
-        >
-          <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">
-            <MessageCircle className="size-3 md:size-4 fill-white stroke-0" />
-            Contact us on WhatsApp
-          </a>
-        </Button>
-      </div>
-    </div>
-  );
-}
-
-export function JoinForm({ onDone }: { onDone?: () => void }) {
-  const [state, handleSubmit] = useForm("mvzyqzzj");
-
-  if (state.succeeded) {
-    return (
-      <SuccessState
-        title="Welcome to the Asroy family!"
-        message="Thanks for stepping forward. A volunteer coordinator will be in touch with you very soon."
-        onClose={() => onDone?.()}
-      />
-    );
-  }
-
-  return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <Label htmlFor="join-name" className={labelClass}>
-            Full name
-          </Label>
-          <Input
-            id="join-name"
-            name="name"
-            required
-            placeholder="Your name"
-            className={`${fieldClass} mt-2`}
-          />
-        </div>
-        <div>
-          <Label htmlFor="join-phone" className={labelClass}>
-            Phone
-          </Label>
-          <Input
-            id="join-phone"
-            name="phone"
-            type="tel"
-            required
-            placeholder="+91 ..."
-            className={`${fieldClass} mt-2`}
-          />
-        </div>
-      </div>
-
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <Label htmlFor="join-email" className={labelClass}>
-            Email
-          </Label>
-          <Input
-            id="join-email"
-            type="email"
-            name="email"
-            required
-            placeholder="you@example.com"
-            className={`${fieldClass} mt-2`}
-          />
-          <ValidationError
-            prefix="Email"
-            field="email"
-            errors={state.errors}
-            className="mt-1 text-xs text-red-500"
-          />
-        </div>
-        <div>
-          <Label htmlFor="join-city" className={labelClass}>
-            City
-          </Label>
-          <Input
-            id="join-city"
-            name="city"
-            placeholder="Where are you based?"
-            className={`${fieldClass} mt-2`}
-          />
-        </div>
-      </div>
-
-      <div>
-        <Label htmlFor="join-interest" className={labelClass}>
-          How would you like to help?
-        </Label>
-        <Input
-          id="join-interest"
-          name="interest"
-          placeholder="e.g. Teaching, Healthcare, Events, Fundraising..."
-          className={`${fieldClass} mt-2`}
-        />
-      </div>
-
-      <div>
-        <Label htmlFor="join-message" className={labelClass}>
-          Tell us about yourself
-        </Label>
-        <Textarea
-          id="join-message"
-          name="message"
-          rows={3}
-          placeholder="Skills, experience, availability..."
-          className="mt-2 rounded-xl border-gray-200 bg-white focus-visible:ring-trust-green focus-visible:ring-2 focus-visible:border-trust-green"
-        />
-        <ValidationError
-          prefix="Message"
-          field="message"
-          errors={state.errors}
-          className="mt-1 text-xs text-red-500"
-        />
-      </div>
-
-      <Button
-        type="submit"
-        size="lg"
-        disabled={state.submitting}
-        className="mt-2 w-full"
-      >
-        {state.submitting ? (
-          <>
-            <Loader2 className="h-4 w-4 animate-spin" />
-            Sending...
-          </>
-        ) : (
-          <>
-            <Send className="h-4 w-4" />
-            Submit application
-          </>
-        )}
-      </Button>
-    </form>
-  );
-}
-
 export default function GetInvolvedDialog({
-  trigger,
+  open,
+  onOpenChange,
   defaultTab = "donate",
 }: GetInvolvedDialogProps) {
-  const [open, setOpen] = useState(false);
   const [tab, setTab] = useState<Tab>(defaultTab);
 
   return (
     <Dialog
       open={open}
       onOpenChange={(o) => {
-        setOpen(o);
+        onOpenChange(o);
         if (o) setTab(defaultTab);
       }}
     >
-      <DialogTrigger asChild>{trigger}</DialogTrigger>
       <DialogContent className="sm:max-w-lg p-0 overflow-hidden rounded-3xl border-0 shadow-2xl shadow-trust-navy/20 max-h-[90vh] overflow-y-auto">
         {/* Decorative header */}
         <div className="relative bg-linear-to-br from-trust-navy via-trust-navy to-trust-navy-dark px-6 pt-7 pb-16 text-white">
@@ -376,7 +90,7 @@ export default function GetInvolvedDialog({
               <DonateDetails />
             </TabsContent>
             <TabsContent value="join" className="mt-5">
-              <JoinForm onDone={() => setOpen(false)} />
+              <JoinForm onDone={() => onOpenChange(false)} />
             </TabsContent>
           </Tabs>
         </div>

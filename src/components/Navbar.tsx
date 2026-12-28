@@ -3,9 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Heart, Menu, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import Image from "next/image";
-import GetInvolvedDialog from "@/components/GetInvolvedDialog";
+import GetInvolvedButton from "@/components/GetInvolvedButton";
 const navLinks = [
   { label: "Home", href: "#home" },
   { label: "About Us", href: "#about" },
@@ -58,15 +57,10 @@ export default function Navbar() {
 
           {/* Donate CTA */}
           <div className="hidden lg:flex">
-            <GetInvolvedDialog
-              defaultTab="donate"
-              trigger={
-                <Button variant="secondary" size="sm">
-                  <Heart className="w-4 h-4 fill-white stroke-0" />
-                  Donate Now
-                </Button>
-              }
-            />
+            <GetInvolvedButton defaultTab="donate" variant="secondary" size="sm">
+              <Heart className="w-4 h-4 fill-white stroke-0" />
+              Donate Now
+            </GetInvolvedButton>
           </div>
 
           {/* Mobile toggle */}
@@ -95,15 +89,10 @@ export default function Navbar() {
               </Link>
             ))}
             <div className="pt-2 pb-3">
-              <GetInvolvedDialog
-                defaultTab="donate"
-                trigger={
-                  <Button variant="secondary" className="w-full">
-                    <Heart className="w-4 h-4 fill-white stroke-0" />
-                    Donate Now
-                  </Button>
-                }
-              />
+              <GetInvolvedButton defaultTab="donate" variant="secondary" className="w-full">
+                <Heart className="w-4 h-4 fill-white stroke-0" />
+                Donate Now
+              </GetInvolvedButton>
             </div>
           </div>
         </div>

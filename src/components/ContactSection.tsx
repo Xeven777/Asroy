@@ -3,7 +3,12 @@
 import { useState } from "react";
 import { Heart, HandHeart, Mail, Phone, MapPin } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { DonateDetails, JoinForm } from "@/components/GetInvolvedDialog";
+import dynamic from "next/dynamic";
+import DonateDetails from "@/components/DonateDetails";
+
+const JoinForm = dynamic(() => import("@/components/JoinForm"), {
+  ssr: false,
+});
 
 type Tab = "donate" | "join";
 

@@ -84,6 +84,7 @@ export default function WhatWeDo() {
                     alt={prog.imageAlt}
                     width={350}
                     height={300}
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                     className="object-cover size-full group-hover:scale-105 transition-all brightness-130 duration-500"
                   />
                   {/* Icon badge */}

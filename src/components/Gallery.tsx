@@ -46,6 +46,7 @@ export default function Gallery() {
                 alt={img.alt}
                 width={400}
                 height={225}
+                sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                 className="object-cover size-full group-hover:scale-105 transition-transform duration-500"
               />
             </div>

@@ -1,3 +1,4 @@
+import NoticeMarquee from "@/components/NoticeMarquee";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import ServicesMarquee from "@/components/ServicesMarquee";
@@ -28,6 +29,7 @@ export default function Home() {
           Indira Pally, Raghunathganj, Murshidabad, West Bengal, India – 742225
         </address>
       </div>
+      <NoticeMarquee />
       <Navbar />
       <Hero />
       <ServicesMarquee />

@@ -2,11 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    remotePatterns: [
-      { hostname: "assets.lummi.ai" },
-      { hostname: "images.unsplash.com" },
-      { hostname: "picsum.photos" },
-    ],
+    formats: ["image/avif", "image/webp"],
+  },
+  experimental: {
+    optimizePackageImports: ["lucide-react"],
   },
 };
 

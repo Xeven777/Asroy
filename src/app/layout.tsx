@@ -5,7 +5,7 @@ import "./globals.css";
 const serif = Crimson_Text({
   subsets: ["latin"],
   variable: "--font-crimson",
-  weight: ["400", "600", "700"],
+  weight: ["400", "600"],
 });
 const sans = Nunito({
   subsets: ["latin"],

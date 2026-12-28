@@ -79,8 +79,17 @@
     will-change: transform;
   }
 
+  .notice-marquee-track {
+    animation: services-marquee 40s linear infinite;
+    will-change: transform;
+  }
+  .notice-marquee-track:hover {
+    animation-play-state: paused;
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .services-marquee-track {
+    .services-marquee-track,
+    .notice-marquee-track {
       animation: none;
     }
   }

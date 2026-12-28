@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ArrowRight, Users, Briefcase, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import GetInvolvedDialog from "@/components/GetInvolvedDialog";
+import GetInvolvedButton from "@/components/GetInvolvedButton";
 import abt1 from "@/assets/abt1.webp";
 import abt2 from "@/assets/abt2.webp";
 import abt3 from "@/assets/abt3.webp";
@@ -39,7 +39,7 @@ export default function Hero() {
                   fill
                   sizes="(min-width: 1024px) 50vw, 100vw"
                   className="object-cover"
-                  priority
+                  priority={i === 0}
                   placeholder="blur"
                   style={{
                     animation: "hero-slide 20s linear infinite",
@@ -85,14 +85,9 @@ export default function Hero() {
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </a>
               </Button>
-              {/* <GetInvolvedDialog
-                defaultTab="donate"
-                trigger={<Button variant="secondary">Donate</Button>}
-              /> */}
-              <GetInvolvedDialog
-                defaultTab="join"
-                trigger={<Button variant="outline">Join Us</Button>}
-              />
+              <GetInvolvedButton defaultTab="join" variant="outline">
+                Join Us
+              </GetInvolvedButton>
             </div>
 
             {/* Stats */}
